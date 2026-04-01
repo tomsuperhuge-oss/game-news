@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>游戏资讯日报 · 2026年3月31日</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    /* 顶部横幅 */
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 44px 0 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: #f5f7fa;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .hero h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .hero .date {
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 1px;
+    }
+    .hero-stats {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 0 20px;
+    }
+    .stat-chip {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 30px;
+      padding: 8px 22px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .stat-chip span {
+      font-size: 20px;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    /* 今日要点 */
+    .highlights-wrap {
+      max-width: 1080px;
+      margin: 36px auto 0;
+      padding: 0 20px;
+    }
+    .highlights-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 24px rgba(102,126,234,0.10);
+      border: 1px solid #e8edf8;
+    }
+    .hl-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .hl-title .icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .hl-title h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #222;
+    }
+    .hl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 10px;
+    }
+    .hl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #f8f9ff;
+      border-radius: 10px;
+      border-left: 3px solid #667eea;
+    }
+    .hl-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      margin-top: 1px;
+    }
+    .hl-item p {
+      font-size: 13px;
+      color: #444;
+      line-height: 1.55;
+    }
+    .hl-item p strong { color: #222; }
+    .hl-item.red { border-left-color: #f43f5e; }
+    .hl-item.red .hl-dot { background: #fff0f3; }
+    .hl-item.orange { border-left-color: #fb923c; }
+    .hl-item.orange .hl-dot { background: #fff7ed; }
+    .hl-item.purple { border-left-color: #a78bfa; }
+    .hl-item.purple .hl-dot { background: #f5f3ff; }
+    .hl-item.green { border-left-color: #34d399; }
+    .hl-item.green .hl-dot { background: #ecfdf5; }
+    .hl-item.yellow { border-left-color: #fbbf24; }
+    .hl-item.yellow .hl-dot { background: #fffbeb; }
+    .hl-item.gray { border-left-color: #94a3b8; }
+    .hl-item.gray .hl-dot { background: #f8fafc; }
+
+    /* 主体 */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+
+    /* 分区标题 */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 44px 0 16px;
+    }
+    .sh-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .sh-text h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+    .sh-text .sub {
+      font-size: 11px;
+      color: #999;
+      letter-spacing: 1px;
+    }
+    .sh-line {
+      height: 3px;
+      border-radius: 3px;
+      margin-bottom: 18px;
+    }
+
+    /* 新闻卡片 */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .news-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid #edf0f7;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+    }
+    .news-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      border-radius: 16px 16px 0 0;
+    }
+    .tencent::before   { background: linear-gradient(90deg,#4d79ff,#00b4d8); }
+    .netease::before   { background: linear-gradient(90deg,#f43f5e,#fb923c); }
+    .mihoyo::before    { background: linear-gradient(90deg,#a78bfa,#f472b6); }
+    .pwrd::before      { background: linear-gradient(90deg,#34d399,#0ea5e9); }
+    .overseas::before  { background: linear-gradient(90deg,#fbbf24,#fb923c); }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .tencent .brand-pill  { background:#eff4ff; color:#4d79ff; }
+    .netease .brand-pill  { background:#fff0f3; color:#f43f5e; }
+    .mihoyo .brand-pill   { background:#f5f3ff; color:#7c3aed; }
+    .pwrd .brand-pill     { background:#ecfdf5; color:#059669; }
+    .overseas .brand-pill { background:#fffbeb; color:#b45309; }
+
+    .heat-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .heat-hot  { background:#fff0f3; color:#f43f5e; }
+    .heat-warm { background:#fffbeb; color:#d97706; }
+    .heat-new  { background:#ecfdf5; color:#059669; }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a2e;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .card-body {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+    }
+    .card-body strong { color: #333; }
+    .card-footer {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tag-chip {
+      font-size: 11px;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+    .source-link {
+      margin-left: auto;
+      font-size: 11px;
+      color: #667eea;
+      text-decoration: none;
+      border: 1px solid #c7d2fe;
+      padding: 2px 9px;
+      border-radius: 8px;
+      background: #eef2ff;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .source-link:hover { background: #c7d2fe; }
+
+    .featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg,#f9fbff 0%,#f0f4ff 100%);
+    }
+    .featured .card-title { font-size: 17px; }
+
+    /* 潜力游戏 */
+    .potential-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .pot-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      border: 1px solid #edf0f7;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .pot-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg,#667eea,#764ba2);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pot-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+    .pot-info p {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.55;
+    }
+    .pot-badge {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .pb-release { background:#eff6ff; color:#2563eb; }
+    .pb-hot     { background:#fff0f3; color:#e11d48; }
+    .pb-watch   { background:#fffbeb; color:#b45309; }
+
+    /* 底部 */
+    .footer {
+      text-align: center;
+      padding: 40px 20px 50px;
+      color: #aaa;
+      font-size: 12px;
+      border-top: 1px solid #e8edf8;
+    }
+    .footer a { color: #667eea; text-decoration: none; }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 26px; }
+      .news-grid, .potential-grid { grid-template-columns: 1fr; }
+      .featured { grid-column: 1; }
+      .hl-grid { grid-template-columns: 1fr; }
+      .highlights-box { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 顶部横幅 -->
+<div class="hero">
+  <div class="hero-badge">🎮 GAME NEWS DAILY</div>
+  <h1>游戏资讯日报</h1>
+  <div class="date">2026年3月31日 · 星期二</div>
+  <div class="hero-stats">
+    <div class="stat-chip"><span>17</span>条资讯</div>
+    <div class="stat-chip"><span>7</span>大厂覆盖</div>
+    <div class="stat-chip"><span>6</span>潜力游戏</div>
+  </div>
+</div>
+
+<!-- 今日要点一览（置顶） -->
+<div class="highlights-wrap">
+  <div class="highlights-box">
+    <div class="hl-title">
+      <div class="icon-box">📋</div>
+      <h2>今日要点一览</h2>
+    </div>
+    <div class="hl-grid">
+      <div class="hl-item red">
+        <div class="hl-dot">🐧</div>
+        <p><strong>腾讯</strong>：《王者荣耀世界》<strong>4月10日PC上线</strong>；国行Switch今日正式停运启动，22:00为最后领取截止</p>
+      </div>
+      <div class="hl-item red">
+        <div class="hl-dot">🏆</div>
+        <p><strong>腾讯电竞</strong>：BLG夺2026英雄联盟全球先锋赛冠军，终结LPL三年1036天无冠纪录</p>
+      </div>
+      <div class="hl-item orange">
+        <div class="hl-dot">🎯</div>
+        <p><strong>网易</strong>：《漫威争锋》第7赛季持续爆火，跻身2026全球射击类头部产品</p>
+      </div>
+      <div class="hl-item purple">
+        <div class="hl-dot">✨</div>
+        <p><strong>米哈游</strong>：崩铁4.1版本运营中，原神6.6卡池爆料已出（待官方确认）</p>
+      </div>
+      <div class="hl-item green">
+        <div class="hl-dot">🌍</div>
+        <p><strong>完美世界</strong>：《异环》预约破<strong>3000万</strong>，定档<strong>4月23日公测</strong>，流水预期50亿</p>
+      </div>
+      <div class="hl-item yellow">
+        <div class="hl-dot">🎪</div>
+        <p><strong>海外</strong>：迪士尼有意收购Epic Games；索尼PS5国行<strong>4月2日</strong>涨价最高700元</p>
+      </div>
+      <div class="hl-item yellow">
+        <div class="hl-dot">🇰🇷</div>
+        <p><strong>韩国</strong>：《红色沙漠》销量300万持续回暖；Nexon官宣DNF怀旧服2027年上线</p>
+      </div>
+      <div class="hl-item gray">
+        <div class="hl-dot">⚠️</div>
+        <p><strong>欧美</strong>：Eidos-Montréal裁员，工作室负责人离职，欧美游戏寒冬持续</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ====== 腾讯 ====== -->
+  <div class="section-header">
+    <div class="sh-icon" style="background:linear-gradient(135deg,#3b82f6,#0ea5e9)">🐧</div>
+    <div class="sh-text">
+      <h2>腾讯游戏</h2>
+      <div class="sub">TENCENT GAMES</div>
+    </div>
+  </div>
+  <div class="sh-line" style="background:linear-gradient(90deg,#4d79ff,#00b4d8,transparent)"></div>
+
+  <div class="news-grid">
+
+    <div class="news-card tencent featured">
+      <div class="card-top">
+        <span class="brand-pill">🐧 腾讯</span>
+        <span class="heat-tag heat-hot">🔥 热门</span>
+      </div>
+      <div class="card-title">《王者荣耀世界》正式定档4月10日，PC端率先上线</div>
+      <div class="card-body">
+        腾讯重磅新作《王者荣耀世界》已于3月30日开放昵称抢注，<strong>PC端定档2026年4月10日</strong>，移动端将在4月内跟进上线。首发英雄包括"元流之子""东方曜""西施""花木兰""铠"等十余位经典角色，通过云游戏移动端及PC官方启动器均可体验抢先版本。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">开放世界</span>
+        <span class="tag-chip">4月10日上线</span>
+        <span class="tag-chip">PC/移动双端</span>
+        <a class="source-link" href="https://games.qq.com/a/20260330/000001.htm" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card tencent">
+      <div class="card-top">
+        <span class="brand-pill">🐧 腾讯</span>
+        <span class="heat-tag heat-new">🆕 新动态</span>
+      </div>
+      <div class="card-title">《归环》开启"一周目测试"招募</div>
+      <div class="card-body">
+        腾讯萨罗斯工作室研发的开放世界RPG《归环》开启首次测试招募，主打<strong>时间循环题材</strong>，玩家将在循环往复的时间线中探索谜题、推进剧情，是腾讯2026年重点新IP之一。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">时间循环RPG</span>
+        <span class="tag-chip">测试招募中</span>
+        <a class="source-link" href="https://www.taptap.cn/app/guihuan" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card tencent">
+      <div class="card-top">
+        <span class="brand-pill">🐧 腾讯 × 任天堂</span>
+        <span class="heat-tag heat-hot">🔥 热门</span>
+      </div>
+      <div class="card-title">国行Switch网络服务今日正式停运，九年历程落幕</div>
+      <div class="card-body">
+        国行任天堂Switch自今日（3月31日）起，Nintendo e商店及网络服务陆续停止运营。腾讯发布"回馈计划"，<strong>今日22:00</strong>为最后领取4款赠品游戏的截止时间，停运流程将持续至5月15日，12月31日停止主机维修服务。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">国行Switch</span>
+        <span class="tag-chip">今日停运</span>
+        <span class="tag-chip">⚠️ 22:00截止领取</span>
+        <a class="source-link" href="https://www.ithome.com/0/855/624.htm" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card tencent">
+      <div class="card-top">
+        <span class="brand-pill">🐧 腾讯电竞</span>
+        <span class="heat-tag heat-hot">🔥 热门</span>
+      </div>
+      <div class="card-title">BLG夺2026英雄联盟全球先锋赛冠军，LPL三年无冠终结</div>
+      <div class="card-body">
+        3月22日，BLG以<strong>3:1击败G2</strong>夺冠，终结LPL长达1036天的国际赛无冠窘境。选手Bin荣获FMVP。腾讯于今日（3月31日）开启BLG夺冠庆典活动，英雄联盟云顶之弈新赛季将于4月16日上线。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">英雄联盟</span>
+        <span class="tag-chip">电竞冠军</span>
+        <span class="tag-chip">庆典活动开启</span>
+        <a class="source-link" href="https://lpl.qq.com/es/stats/teams/BLG" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== 网易 ====== -->
+  <div class="section-header">
+    <div class="sh-icon" style="background:linear-gradient(135deg,#e11d48,#fb923c)">🎯</div>
+    <div class="sh-text">
+      <h2>网易游戏</h2>
+      <div class="sub">NETEASE GAMES</div>
+    </div>
+  </div>
+  <div class="sh-line" style="background:linear-gradient(90deg,#f43f5e,#fb923c,transparent)"></div>
+
+  <div class="news-grid">
+
+    <div class="news-card netease featured">
+      <div class="card-top">
+        <span class="brand-pill">🎯 网易</span>
+        <span class="heat-tag heat-hot">🔥 热门</span>
+      </div>
+      <div class="card-title">《漫威争锋》第7赛季上线，"飞行模式"巡回礼活动开启</div>
+      <div class="card-body">
+        网易自研《漫威争锋》第7赛季已于3月20日上线，今日官方公布全新活动「《飞行模式！》世界巡回礼 VOL.2」。游戏持续高热度，被视为压制暴雪《守望先锋》的重要因素，促使暴雪宣布2026年大改版计划（移除"2"后缀、新增5位英雄）。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">漫威争锋</span>
+        <span class="tag-chip">赛季7</span>
+        <span class="tag-chip">全球爆火</span>
+        <a class="source-link" href="https://marvel.game.163.com/" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card netease">
+      <div class="card-top">
+        <span class="brand-pill">🎯 网易</span>
+        <span class="heat-tag heat-new">🆕 更新</span>
+      </div>
+      <div class="card-title">《守望先锋》3月31日发布环境净化打击公告</div>
+      <div class="card-body">
+        网易代理的《守望先锋》今日发布最新反作弊打击公告，承诺持续捍卫游戏公平竞技环境。暴雪同期宣布移除"2"后缀、加入5位全新英雄，推进2026大改版计划。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">守望先锋</span>
+        <span class="tag-chip">反作弊更新</span>
+        <a class="source-link" href="https://ow.blizzard.cn/news/" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card netease">
+      <div class="card-top">
+        <span class="brand-pill">🎯 网易经典IP</span>
+        <span class="heat-tag heat-warm">📅 常规</span>
+      </div>
+      <div class="card-title">《梦幻西游》3月31日例行维护，新增130级附魔玩法</div>
+      <div class="card-body">
+        《梦幻西游》于今日上午8:00进行例行维护，本次更新新增<strong>130级附魔获取玩法</strong>，同步上架限量孩子锦衣，持续焕活老玩家回流内容。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">梦幻西游</span>
+        <span class="tag-chip">今日维护</span>
+        <span class="tag-chip">130附魔</span>
+        <a class="source-link" href="https://mhxy.163.com/news/" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== 米哈游 ====== -->
+  <div class="section-header">
+    <div class="sh-icon" style="background:linear-gradient(135deg,#7c3aed,#db2777)">✨</div>
+    <div class="sh-text">
+      <h2>米哈游</h2>
+      <div class="sub">miHoYo · HoYoverse</div>
+    </div>
+  </div>
+  <div class="sh-line" style="background:linear-gradient(90deg,#a78bfa,#f472b6,transparent)"></div>
+
+  <div class="news-grid">
+
+    <div class="news-card mihoyo">
+      <div class="card-top">
+        <span class="brand-pill">✨ 米哈游</span>
+        <span class="heat-tag heat-hot">🔥 热门</span>
+      </div>
+      <div class="card-title">《崩坏：星穹铁道》4.1版本运营中：新五星"不死途"当期</div>
+      <div class="card-body">
+        崩铁4.1版本已于3月25日上线（至4月21日），上半期卡池新五星雷系角色<strong>「不死途」</strong>登场，复刻风堇、波提欧。今日（3月31日）为版本运营第7天，官方发放每日兑换码。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">崩坏星穹铁道</span>
+        <span class="tag-chip">4.1版本</span>
+        <span class="tag-chip">不死途卡池</span>
+        <a class="source-link" href="https://sr.mihoyo.com/news/" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card mihoyo">
+      <div class="card-top">
+        <span class="brand-pill">✨ 米哈游</span>
+        <span class="heat-tag heat-warm">📅 爆料</span>
+      </div>
+      <div class="card-title">《原神》6.6版本爆料：火系角色尼可莱恩确认上半卡池</div>
+      <div class="card-body">
+        社区前瞻爆料显示，原神6.6上半将迎来<strong>新五星火系角色尼可莱恩</strong>，复刻火神玛薇卡；下半新五星为冰系角色少年洛恩，复刻杜林。内容待官方确认，建议等待前瞻直播。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">原神6.6爆料</span>
+        <span class="tag-chip">待官方确认</span>
+        <a class="source-link" href="https://bbs.mihoyo.com/ys/" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card mihoyo">
+      <div class="card-top">
+        <span class="brand-pill">✨ 米哈游</span>
+        <span class="heat-tag heat-new">🆕 社区</span>
+      </div>
+      <div class="card-title">米游社3月满签达成，四款游戏玩家集体庆祝</div>
+      <div class="card-body">
+        3月31日，米游社全平台玩家完成<strong>原神、崩3、崩铁、绝区零</strong>四款游戏3月全勤打卡。社区庆祝内容在抖音、B站引发热烈互动，体现米哈游多线矩阵的持续用户黏性。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">米游社</span>
+        <span class="tag-chip">3月满签</span>
+        <a class="source-link" href="https://www.miyoushe.com/" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== 完美世界 ====== -->
+  <div class="section-header">
+    <div class="sh-icon" style="background:linear-gradient(135deg,#059669,#0ea5e9)">🌍</div>
+    <div class="sh-text">
+      <h2>完美世界</h2>
+      <div class="sub">PERFECT WORLD</div>
+    </div>
+  </div>
+  <div class="sh-line" style="background:linear-gradient(90deg,#34d399,#0ea5e9,transparent)"></div>
+
+  <div class="news-grid">
+
+    <div class="news-card pwrd featured">
+      <div class="card-top">
+        <span class="brand-pill">🌍 完美世界</span>
+        <span class="heat-tag heat-hot">🔥 热门</span>
+      </div>
+      <div class="card-title">《异环》全平台预约破3000万！定档4月23日公测，券商预测流水50亿</div>
+      <div class="card-body">
+        完美世界旗下Hotta Studio研发的科幻开放世界大作《异环》，全平台累计预约突破<strong>3000万</strong>，刷新公司单款游戏最高预约纪录，正式定档<strong>4月23日公测</strong>。TapTap评分稳居9.0，B站总播放超6000万。
+        浙商证券预测上线12个月流水可达<strong>50亿元</strong>，2026年为公司贡献9亿~15亿利润。正面竞争《王者荣耀世界》《无限大》。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">异环</span>
+        <span class="tag-chip">3000万预约</span>
+        <span class="tag-chip">4月23日公测</span>
+        <span class="tag-chip">UE5 · 科幻</span>
+        <a class="source-link" href="https://www.nbd.com.cn/articles/2026-03-31/4315000.html" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card pwrd">
+      <div class="card-top">
+        <span class="brand-pill">🌍 完美世界电竞</span>
+        <span class="heat-tag heat-warm">📅 赛事</span>
+      </div>
+      <div class="card-title">CAC 2026直邀14支战队公布，5月上海总奖金100万美元</div>
+      <div class="card-body">
+        完美世界电竞官宣世界级CS2赛事<strong>CAC 2026</strong>于5月20-24日在上海举办，总奖金100万美元。直邀PV、Falcons、MOUZ、The MongolZ等14支全球顶尖队伍，TYLOO、LVG从预选赛晋级，共16队角逐。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">CS2</span>
+        <span class="tag-chip">CAC2026</span>
+        <span class="tag-chip">上海 · 5月</span>
+        <a class="source-link" href="https://esports.perfectworld.com/cac2026" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== 海外大厂 ====== -->
+  <div class="section-header">
+    <div class="sh-icon" style="background:linear-gradient(135deg,#d97706,#ea580c)">🌐</div>
+    <div class="sh-text">
+      <h2>海外大厂动态</h2>
+      <div class="sub">GLOBAL DEVELOPERS</div>
+    </div>
+  </div>
+  <div class="sh-line" style="background:linear-gradient(90deg,#fbbf24,#fb923c,transparent)"></div>
+
+  <div class="news-grid">
+
+    <div class="news-card overseas featured">
+      <div class="card-top">
+        <span class="brand-pill">🎪 迪士尼 × Epic</span>
+        <span class="heat-tag heat-hot">🔥 热门</span>
+      </div>
+      <div class="card-title">迪士尼有意收购Epic Games，CEO积极推进但等待时机</div>
+      <div class="card-body">
+        据Gamespot及爆料人Alex Heath，迪士尼新任CEO <strong>Josh D'Amaro</strong> 正积极推动加强游戏业务，2024年已主导向Epic投资15亿美元并促成堡垒之夜联动。前迪士尼高管Kevin Mayer透露，收购Epic是最直接路径，但Epic CEO Tim Sweeney持有全部股权，尚未进入实质谈判。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">迪士尼</span>
+        <span class="tag-chip">Epic Games</span>
+        <span class="tag-chip">收购传闻</span>
+        <a class="source-link" href="https://www.gamespot.com/articles/disney-ceo-epic-games-acquisition/1100-6530000/" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card overseas">
+      <div class="card-top">
+        <span class="brand-pill">🎮 索尼</span>
+        <span class="heat-tag heat-hot">🔥 热门</span>
+      </div>
+      <div class="card-title">国行PS5全线涨价，4月2日起最高涨700元</div>
+      <div class="card-body">
+        索尼PlayStation中国官方宣布上调国行PS5建议零售价，<strong>4月2日起</strong>正式生效。PS5轻薄版数字版从3499元涨至3999元（+500元）；PS5 Pro从5599元涨至6299元（+700元），理由为"全球经济持续承压"。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">索尼PS5</span>
+        <span class="tag-chip">国行涨价</span>
+        <span class="tag-chip">4月2日生效</span>
+        <a class="source-link" href="https://www.playstation.com/zh-hans-cn/editorial/ps5-price/" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card overseas">
+      <div class="card-top">
+        <span class="brand-pill">🇰🇷 Pearl Abyss</span>
+        <span class="heat-tag heat-hot">🔥 热门</span>
+      </div>
+      <div class="card-title">《红色沙漠》销量破300万套，Steam月榜冠军后逐步回暖</div>
+      <div class="card-body">
+        韩国Pearl Abyss旗下《红色沙漠》自3月19日发售后，全球销量突破<strong>300万套</strong>，登顶Steam全球销量周榜。首发后因部分问题口碑不稳，但随持续更新优化（快速旅行、平衡调整），玩家评价已逐步回暖。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">红色沙漠</span>
+        <span class="tag-chip">300万销量</span>
+        <span class="tag-chip">Steam榜首</span>
+        <a class="source-link" href="https://store.steampowered.com/app/2671840/Red_Desert/" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card overseas">
+      <div class="card-top">
+        <span class="brand-pill">🇰🇷 Nexon</span>
+        <span class="heat-tag heat-warm">📅 官宣</span>
+      </div>
+      <div class="card-title">Nexon官宣《地下城与勇士》怀旧版，计划2027年上线</div>
+      <div class="card-body">
+        Nexon正式宣布将推出《地下城与勇士》怀旧版（经典服），计划于<strong>2027年上线</strong>。DNF老版本玩家群体广泛，国服腾讯代理版本动向值得同步关注。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">地下城与勇士</span>
+        <span class="tag-chip">怀旧服</span>
+        <span class="tag-chip">2027年计划</span>
+        <a class="source-link" href="https://www.nexon.com/main/ko" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card overseas">
+      <div class="card-top">
+        <span class="brand-pill">🇫🇷 Eidos-Montréal</span>
+        <span class="heat-tag heat-warm">⚠️ 行业</span>
+      </div>
+      <div class="card-title">Eidos-Montréal大规模裁员，工作室负责人David Anfossi离职</div>
+      <div class="card-body">
+        《杀出重围》系列开发商Eidos-Montréal宣布大规模裁员，工作室负责人<strong>David Anfossi</strong>同时宣布离职。近年欧美游戏大厂裁员浪潮延续，Eidos隶属持有古墓丽影、神偷等IP的Embracer Group。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">Eidos-Montréal</span>
+        <span class="tag-chip">裁员</span>
+        <span class="tag-chip">欧美游戏寒冬</span>
+        <a class="source-link" href="https://www.ign.com/articles/eidos-montreal-layoffs-2026" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+    <div class="news-card overseas">
+      <div class="card-top">
+        <span class="brand-pill">📱 快手游戏</span>
+        <span class="heat-tag heat-new">🆕 新动态</span>
+      </div>
+      <div class="card-title">快手《诡秘之主》确认2026年内正式上线，Q2二测在即</div>
+      <div class="card-body">
+        基于江南同名小说IP改编的《诡秘之主》确认<strong>2026年内正式上线</strong>，Q2将进行第二次测试。游戏采用UE5引擎开发，支持PVE/PVP/PVX多玩法，IP粉丝群体广泛。
+      </div>
+      <div class="card-footer">
+        <span class="tag-chip">诡秘之主</span>
+        <span class="tag-chip">快手游戏</span>
+        <span class="tag-chip">2026年上线</span>
+        <span class="tag-chip">UE5</span>
+        <a class="source-link" href="https://www.taptap.cn/app/guimizizhu" target="_blank">📰 来源</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== 潜力游戏雷达 ====== -->
+  <div class="section-header">
+    <div class="sh-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">📡</div>
+    <div class="sh-text">
+      <h2>潜力游戏雷达</h2>
+      <div class="sub">UPCOMING HITS · 值得关注</div>
+    </div>
+  </div>
+  <div class="sh-line" style="background:linear-gradient(90deg,#818cf8,#a78bfa,transparent)"></div>
+
+  <div class="potential-grid">
+
+    <div class="pot-card">
+      <div class="pot-num">1</div>
+      <div class="pot-info">
+        <h3>《异环》· 完美世界</h3>
+        <p>科幻都市开放世界，UE5引擎，3000万预约，浙商预测50亿流水</p>
+        <span class="pot-badge pb-release">⏰ 4月23日公测</span>
+      </div>
+    </div>
+
+    <div class="pot-card">
+      <div class="pot-num">2</div>
+      <div class="pot-info">
+        <h3>《王者荣耀世界》· 腾讯</h3>
+        <p>顶流IP开放世界续作，PC/移动双端，首发十余位经典英雄</p>
+        <span class="pot-badge pb-release">⏰ 4月10日上线</span>
+      </div>
+    </div>
+
+    <div class="pot-card">
+      <div class="pot-num">3</div>
+      <div class="pot-info">
+        <h3>《红色沙漠》· Pearl Abyss</h3>
+        <p>韩国3A开放世界动作RPG，300万销量，Steam月榜冠军，持续优化</p>
+        <span class="pot-badge pb-hot">🔥 已上线热卖</span>
+      </div>
+    </div>
+
+    <div class="pot-card">
+      <div class="pot-num">4</div>
+      <div class="pot-info">
+        <h3>《漫威争锋》· 网易</h3>
+        <p>全球爆火，第7赛季上线，漫威IP护城河稳固，出海持续强势</p>
+        <span class="pot-badge pb-hot">🔥 持续爆火</span>
+      </div>
+    </div>
+
+    <div class="pot-card">
+      <div class="pot-num">5</div>
+      <div class="pot-info">
+        <h3>《归环》· 腾讯萨罗斯</h3>
+        <p>时间循环题材开放世界RPG，腾讯新IP押注，首次测试招募中</p>
+        <span class="pot-badge pb-watch">👁️ 测试关注</span>
+      </div>
+    </div>
+
+    <div class="pot-card">
+      <div class="pot-num">6</div>
+      <div class="pot-info">
+        <h3>《诡秘之主》· 快手游戏</h3>
+        <p>同名小说IP改编，UE5引擎，PVE/PVP/PVX全玩法，Q2二测即将启动</p>
+        <span class="pot-badge pb-watch">👁️ Q2重点关注</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 底部 -->
+<div class="footer">
+  <p>🎮 游戏资讯日报 · 2026年3月31日</p>
+  <p style="margin-top:6px">资讯来源：腾讯新闻 · 17173 · 3DM · IT之家 · 新浪游戏 · 每日经济新闻 · GameSpot · IGN</p>
+  <p style="margin-top:6px">参考信息源：<a href="https://docs.qq.com/sheet/DS2R4bUdsZXZDcmF5?tab=tqbisp" target="_blank">游戏资讯信息源表格</a></p>
+  <p style="margin-top:12px; color:#ccc">由 WorkBuddy 整理生成</p>
+</div>
+
+</body>
+</html>
